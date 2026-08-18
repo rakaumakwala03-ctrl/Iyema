@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Iyema 💕</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;font-family:Poppins,sans-serif;background:linear-gradient(135deg,#ffe0ec,#f8d8ff,#dff4ff);display:flex;align-items:center;justify-content:center;color:#5d3b54}
+.bg{position:fixed;inset:0;pointer-events:none}.heart{position:absolute;animation:float linear infinite;opacity:.6;font-size:22px}@keyframes float{from{transform:translateY(110vh) rotate(0deg)}to{transform:translateY(-15vh) rotate(360deg)}}
+.card{position:relative;width:min(92vw,520px);min-height:570px;background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.9);border-radius:34px;padding:38px 25px;box-shadow:0 25px 70px rgba(161,91,135,.22);text-align:center;z-index:2}
+.badge{display:inline-block;background:#fff0f7;color:#d85b91;border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;margin-bottom:18px}.emoji{font-size:58px;animation:bounce 1.8s infinite}@keyframes bounce{50%{transform:translateY(-8px)}}
+h1{font-family:Pacifico,cursive;font-size:38px;line-height:1.15;color:#d94f8a;margin:12px 0}.sub{font-size:15px;line-height:1.7;margin:0 auto 25px;max-width:390px}.question{font-size:22px;font-weight:700;margin:18px 0 25px;color:#623c58}.names{font-weight:700;color:#d94f8a}
+.buttons{position:relative;height:190px;width:100%;display:flex;justify-content:center;align-items:flex-start;gap:14px;padding-top:8px}.btn{border:0;border-radius:999px;padding:15px 28px;font:700 16px Poppins;cursor:pointer;transition:.25s;box-shadow:0 8px 20px rgba(100,50,80,.15)}#yes{background:#ed629d;color:white;position:relative;z-index:3}#no{background:white;color:#9d718c;position:relative;z-index:4}
+.note{font-size:11px;opacity:.65;margin-top:5px}.footer{font-size:12px;margin-top:15px;color:#9a708b}.success{display:none;animation:pop .5s ease}@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}.success h2{font-family:Pacifico;color:#d94f8a;font-size:35px}.bigheart{font-size:75px;animation:pulse .8s infinite alternate}@keyframes pulse{to{transform:scale(1.15)}}
+.confetti{position:fixed;top:-20px;font-size:20px;z-index:10;animation:fall 3s linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style></head>
+<body>
+<div class="bg" id="bg"></div>
+<main class="card" id="card">
+  <div id="questionPage">
+    <div class="badge">A very important question 💌</div>
+    <div class="emoji">🌸</div>
+    <h1>Hey Iyema…</h1>
+    <p class="sub">Rakau has something he's been meaning to ask you.<br>And yes, you have officially been summoned to this very serious website. 😂</p>
+    <div class="question"><span class="names">Iyema</span>, will you be <span class="names">Rakau's</span> girlfriend? 💕</div>
+    <div class="buttons" id="arena">
+      <button class="btn" id="yes">YES 💗</button>
+      <button class="btn" id="no">NO 🙈</button>
+    </div>
+    <div class="note">Choose wisely… 👀</div>
+    <div class="footer">Made with questionable levels of courage by Rakau ❤️</div>
+  </div>
+  <div class="success" id="success">
+    <div class="bigheart">💖</div>
+    <h2>SHE SAID YES! 😭💕</h2>
+    <p>Iyema + Rakau</p>
+    <p>Okay girlfriend, you can't take it back now. 😂❤️</p>
+    <div style="font-size:30px">🌸 💕 🥹 💕 🌸</div>
+  </div>
+</main>
+<script>
+const bg=document.getElementById('bg');
+['💕','💗','🌸','✨','💖','🎀','💞'].forEach((x,i)=>{for(let j=0;j<3;j++){let s=document.createElement('span');s.className='heart';s.textContent=x;s.style.left=Math.random()*100+'%';s.style.animationDuration=(7+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*12)+'s';s.style.fontSize=(14+Math.random()*18)+'px';bg.appendChild(s)}});
+const no=document.getElementById('no'), yes=document.getElementById('yes'), arena=document.getElementById('arena');
+let dodges=0;
+function dodge(){
+ dodges++;
+ const a=arena.getBoundingClientRect(); const b=no.getBoundingClientRect();
+ const maxX=Math.max(0,a.width-b.width), maxY=Math.max(0,a.height-b.height);
+ no.style.position='absolute'; no.style.left=Math.random()*maxX+'px'; no.style.top=Math.random()*maxY+'px';
+ yes.style.transform=`scale(${1+Math.min(dodges*.07,.5)})`;
+ if(dodges===3) no.textContent='Nice try 😭';
+ if(dodges===6) no.textContent='Still no 😂';
+ if(dodges===9) no.textContent='JUST SAY YES 💕';
+}
+no.addEventListener('mouseenter',dodge); no.addEventListener('touchstart',(e)=>{e.preventDefault();dodge()}); no.addEventListener('click',e=>{e.preventDefault();dodge()});
+yes.addEventListener('click',()=>{document.getElementById('questionPage').style.display='none';document.getElementById('success').style.display='block';for(let i=0;i<70;i++){let c=document.createElement('div');c.className='confetti';c.textContent=['💕','💗','🌸','✨','🎀','💖'][Math.floor(Math.random()*6)];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),4000)}});
+</script></body></html>
